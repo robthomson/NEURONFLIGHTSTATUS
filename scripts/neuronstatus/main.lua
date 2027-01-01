@@ -1,3 +1,9 @@
+-- Keep loadfile private to this script and its modules.
+local loadfile, compileNext = loadfile, function() end
+if system.compile and os.stat then
+  loadfile, compileNext = assert(loadfile("bytecode.lua"))("SCRIPTS:/neuronstatus/")
+end
+
 local config = {}
 config.widgetName = "Neuron Flight Status"
 config.widgetKey = "zxkss"
@@ -15,6 +21,7 @@ local function configure()
 end
 
 local function wakeup()
+  compileNext()
     return neuronstatus.wakeup()
 end
 
